@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #faf7ff;
+  color: #222;
+  line-height: 1.5;
+}
+.app-header {
+  background: #6a1b9a;
+  color: #fff;
+  padding: 20px 16px;
+}
+.app-header h1 { margin: 0 0 4px; font-size: 26px; }
+.tagline { margin: 0; font-size: 15px; }
+.tagline-en { margin: 6px 0 0; font-size: 12px; opacity: 0.85; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 20px; margin: 8px 0 12px; }
+h3 { font-size: 17px; margin: 20px 0 8px; }
+.muted { color: #666; }
+.small { font-size: 13px; }
+
+.item-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.item-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  background: #fff; border: 1px solid #ddd; border-radius: 12px;
+  padding: 12px; cursor: pointer; text-align: left; font: inherit;
+}
+.item-card:active { border-color: #6a1b9a; }
+.item-name { font-weight: 700; }
+.item-price { font-size: 15px; }
+.item-verdict { font-size: 13px; font-weight: 700; color: #6a1b9a; }
+
+#back-btn {
+  background: none; border: none; color: #6a1b9a; font: inherit;
+  font-weight: 700; cursor: pointer; padding: 4px 0;
+}
+.verdict-card {
+  background: #fff; border: 2px solid #6a1b9a; border-radius: 12px;
+  padding: 14px; margin: 12px 0;
+}
+.verdict-label { font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.04em; }
+.verdict-value { font-size: 28px; font-weight: 800; color: #6a1b9a; }
+.verdict-reason { margin: 6px 0 0; }
+
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0;
+}
+.stat {
+  background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px;
+  display: flex; flex-direction: column;
+}
+.stat-label { font-size: 12px; color: #666; }
+.stat-value { font-size: 17px; font-weight: 700; }
+
+#chart { width: 100%; height: auto; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
+
+#price-form { display: flex; gap: 8px; flex-wrap: wrap; }
+#price-form label { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+#price-input {
+  width: 150px; padding: 10px; font: inherit;
+  border: 1px solid #aaa; border-radius: 8px;
+}
+button[type="submit"] {
+  background: #6a1b9a; color: #fff; border: none; border-radius: 8px;
+  padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer;
+}
+footer { max-width: 720px; margin: 0 auto; padding: 0 16px 24px; }

@@ -23,7 +23,7 @@ berdasarkan mesin perkiraan di perangkat:
 
 - **Rata-rata bergerak 7 hari** — harga "normal" barang itu.
 - **Perkiraan mean-reversion** — harga cenderung kembali ke rata-rata; perkiraan 3 hari ke depan.
-- **Deteksi anomali** — harga di atas rata-rata + 1,5σ = "MAHAL, tunda beli".
+- **Keputusan dari selisih vs rata-rata 7 hari** — harga >8% di atas rata-rata 7 hari = "TUNGGU" (MAHAL), <3% di bawah = "BELI" (MURAH), sisanya "WAJAR".
 - Grafik riwayat + perkiraan (canvas, tanpa library).
 - **100% on-device**: tanpa server, tanpa akun, tanpa API key — data harga
   tersimpan di HP pengguna (localStorage). Privasi penuh, jalan offline.

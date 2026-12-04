@@ -70,3 +70,7 @@ button[type="submit"] {
   padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer;
 }
 footer { max-width: 720px; margin: 0 auto; padding: 0 16px 24px; }
+
+.tone-tunggu { color: #e65100; }
+.tone-beli { color: #2e7d32; }
+.tone-wajar { color: #6a1b9a; }

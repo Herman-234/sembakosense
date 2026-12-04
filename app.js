@@ -12,6 +12,15 @@
 
 'use strict';
 
+/* ---------- language (ID/EN) ---------- */
+const I18N = {
+  id: { tagline: 'AI harga pasar harian — tahu kapan beli, kapan tunggu.', pick: 'Pilih barang', addTitle: 'Tambah barang sendiri', namePh: 'Nama barang, mis. Daging ayam', unitPh: 'Satuan, mis. per kg', pricePh: 'Harga pertama (Rp)', addBtn: 'Tambah barang', back: '← Kembali', verdictLabel: 'Keputusan hari ini', statLast: 'Harga terakhir', statMa7: 'Rata-rata 7 hari', statFc: 'Perkiraan 3 hari lagi', statFlag: 'Status', recordTitle: 'Catat harga hari ini', priceLabel: 'Harga (Rp)', saveBtn: 'Simpan harga', storageNote: 'Data tersimpan di HP kamu saja (localStorage). Tidak ada server, tidak ada akun.', historyTitle: 'Riwayat harga (60 hari)', footer: 'SembakoSense — SLAY HACKS 2026. Mesin perkiraan: rata-rata bergerak + mean-reversion + deteksi anomali, 100% di perangkat.', editBtn: 'Ubah', delBtn: 'Hapus', editPrompt: 'Harga baru (Rp):', confirmDel: 'Hapus harga ini?' },
+  en: { tagline: 'On-device AI for daily market prices — know when to buy, when to wait.', pick: 'Choose an item', addTitle: 'Add your own item', namePh: 'Item name, e.g. Chicken', unitPh: 'Unit, e.g. per kg', pricePh: 'First price (Rp)', addBtn: 'Add item', back: '← Back', verdictLabel: "Today's call", statLast: 'Latest price', statMa7: '7-day average', statFc: 'Forecast in 3 days', statFlag: 'Status', recordTitle: "Record today's price", priceLabel: 'Price (Rp)', saveBtn: 'Save price', storageNote: 'Data stays on your device only (localStorage). No server, no account.', historyTitle: 'Price history (60 days)', footer: 'SembakoSense — SLAY HACKS 2026. Forecast engine: moving average + mean-reversion + anomaly detection, 100% on-device.', editBtn: 'Edit', delBtn: 'Delete', editPrompt: 'New price (Rp):', confirmDel: 'Delete this price?' },
+};
+let lang = 'id';
+try { lang = localStorage.getItem('sembakosense-lang') || 'id'; } catch (e) {}
+function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.id[k] || k; }
+
 const STORAGE_KEY = 'sembakosense-v1';
 
 /* Seeded 14-day sample history (Rp). Realistic Indonesian market prices,
@@ -53,18 +62,27 @@ function analyze(prices) {
   const dev = (last - ma7) / ma7; // fraction vs the 7-day mean
   const pct = Math.round(dev * 1000) / 10;
   let verdict, reason, tone;
+  const EN = lang === 'en';
+  const ma7s = 'Rp' + Math.round(ma7).toLocaleString('id-ID');
+  const fc3s = 'Rp' + fc[2].toLocaleString('id-ID');
+  let flag;
   if (dev > 0.08) {
-    verdict = 'TUNGGU ⏳'; tone = 'tunggu';
-    reason = 'Harga ' + pct + '% di atas rata-rata 7 hari (Rp' + Math.round(ma7).toLocaleString('id-ID') + '). ' +
-      'Perkiraan 3 hari lagi turun ke ~Rp' + fc[2].toLocaleString('id-ID') + '. Tunda beli kalau bisa, atau cari penjual lain.';
+    verdict = EN ? 'WAIT ⏳' : 'TUNGGU ⏳'; tone = 'tunggu'; flag = EN ? 'EXPENSIVE ⚠️' : 'MAHAL ⚠️';
+    reason = EN
+      ? 'Price is ' + pct + '% above the 7-day average (' + ma7s + '). Forecast in 3 days drops to ~' + fc3s + '. Hold off buying if you can, or shop around.'
+      : 'Harga ' + pct + '% di atas rata-rata 7 hari (' + ma7s + '). Perkiraan 3 hari lagi turun ke ~' + fc3s + '. Tunda beli kalau bisa, atau cari penjual lain.';
   } else if (dev < -0.03) {
-    verdict = 'BELI SEKARANG ✅'; tone = 'beli';
-    reason = 'Harga ' + Math.abs(pct) + '% di bawah rata-rata 7 hari. Perkiraan 3 hari lagi naik ke ~Rp' + fc[2].toLocaleString('id-ID') + '. Saat yang bagus untuk stok.';
+    verdict = EN ? 'BUY NOW ✅' : 'BELI SEKARANG ✅'; tone = 'beli'; flag = EN ? 'CHEAP ✅' : 'MURAH ✅';
+    reason = EN
+      ? 'Price is ' + Math.abs(pct) + '% below the 7-day average. Forecast in 3 days rises to ~' + fc3s + '. A good time to stock up.'
+      : 'Harga ' + Math.abs(pct) + '% di bawah rata-rata 7 hari. Perkiraan 3 hari lagi naik ke ~' + fc3s + '. Saat yang bagus untuk stok.';
   } else {
-    verdict = 'BELI WAJAR 🙂'; tone = 'wajar';
-    reason = 'Harga masih dalam kisaran normal (' + pct + '% dari rata-rata 7 hari). Perkiraan 3 hari lagi ~Rp' + fc[2].toLocaleString('id-ID') + '.';
+    verdict = EN ? 'FAIR BUY 🙂' : 'BELI WAJAR 🙂'; tone = 'wajar'; flag = 'Normal';
+    reason = EN
+      ? 'Price is still in the normal range (' + pct + '% vs the 7-day average). Forecast in 3 days ~' + fc3s + '.'
+      : 'Harga masih dalam kisaran normal (' + pct + '% dari rata-rata 7 hari). Perkiraan 3 hari lagi ~' + fc3s + '.';
   }
-  return { last, ma7: Math.round(ma7), forecast3: fc[2], dev: Math.round(dev * 10000) / 10000, verdict, reason, tone, forecastSeries: fc };
+  return { last, ma7: Math.round(ma7), forecast3: fc[2], dev: Math.round(dev * 10000) / 10000, verdict, reason, tone, flag, forecastSeries: fc };
 }
 
 /* ---------- storage ---------- */
@@ -131,12 +149,54 @@ function drawChart(prices, fc) {
   ctx.fillStyle = '#e65100'; ctx.fillText('Perkiraan', pad + 52, 16);
 }
 
+function dateFor(idx, len) {
+  const d = new Date();
+  d.setDate(d.getDate() - (len - 1 - idx));
+  return d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short' });
+}
+
+function renderHistory(it) {
+  const ul = document.getElementById('history-list');
+  ul.innerHTML = '';
+  for (let i = it.prices.length - 1; i >= 0; i--) {
+    const li = document.createElement('li');
+    li.className = 'history-row';
+    const d = document.createElement('span');
+    d.textContent = dateFor(i, it.prices.length);
+    const p = document.createElement('span');
+    p.className = 'history-price';
+    p.textContent = fmt(it.prices[i]);
+    const eb = document.createElement('button');
+    eb.type = 'button'; eb.className = 'mini-btn'; eb.textContent = t('editBtn');
+    eb.addEventListener('click', () => {
+      const v = Number(prompt(t('editPrompt'), it.prices[i]));
+      if (!v || v <= 0) return;
+      it.prices[i] = Math.round(v);
+      saveItems(items);
+      showDetail(it.id);
+    });
+    const db = document.createElement('button');
+    db.type = 'button'; db.className = 'mini-btn danger'; db.textContent = t('delBtn');
+    db.addEventListener('click', () => {
+      if (it.prices.length <= 1) return;
+      if (!confirm(t('confirmDel'))) return;
+      it.prices.splice(i, 1);
+      saveItems(items);
+      showDetail(it.id);
+    });
+    li.append(d, p, eb, db);
+    ul.appendChild(li);
+  }
+}
+
 function showDetail(id) {
   currentId = id;
   const it = items.find((i) => i.id === id);
   const a = analyze(it.prices);
   document.getElementById('detail-name').textContent = it.name;
-  document.getElementById('detail-unit').textContent = 'Harga ' + it.unit + ' · riwayat ' + it.prices.length + ' hari';
+  document.getElementById('detail-unit').textContent = lang === 'en'
+    ? 'Price ' + it.unit + ' · ' + it.prices.length + '-day history'
+    : 'Harga ' + it.unit + ' · riwayat ' + it.prices.length + ' hari';
   const vv = document.getElementById('verdict-value');
   vv.textContent = a.verdict;
   vv.className = 'verdict-value tone-' + a.tone;
@@ -144,8 +204,9 @@ function showDetail(id) {
   document.getElementById('stat-last').textContent = fmt(a.last);
   document.getElementById('stat-ma7').textContent = fmt(a.ma7);
   document.getElementById('stat-forecast').textContent = fmt(a.forecast3);
-  document.getElementById('stat-flag').textContent = a.tone === 'tunggu' ? 'MAHAL ⚠️' : (a.tone === 'beli' ? 'MURAH ✅' : 'Normal');
+  document.getElementById('stat-flag').textContent = a.flag;
   drawChart(it.prices, a.forecastSeries);
+  renderHistory(it);
   listSection.hidden = true;
   detailSection.hidden = false;
   window.scrollTo(0, 0);
@@ -170,4 +231,31 @@ document.getElementById('price-form').addEventListener('submit', (ev) => {
   showDetail(currentId);
 });
 
-renderList();
+document.getElementById('add-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const name = document.getElementById('add-name').value.trim();
+  const unit = document.getElementById('add-unit').value.trim();
+  const price = Number(document.getElementById('add-price').value);
+  if (!name || !unit || !price || price <= 0) return;
+  items.push({ id: 'u' + Date.now().toString(36), name, unit, prices: [price] });
+  saveItems(items);
+  ev.target.reset();
+  renderList();
+});
+
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.getElementById('lang-btn').textContent = lang === 'id' ? 'EN' : 'ID';
+  document.documentElement.lang = lang;
+  renderList();
+  if (currentId) showDetail(currentId);
+}
+
+document.getElementById('lang-btn').addEventListener('click', () => {
+  lang = lang === 'id' ? 'en' : 'id';
+  try { localStorage.setItem('sembakosense-lang', lang); } catch (e) {}
+  applyLang();
+});
+
+applyLang();

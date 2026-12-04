@@ -74,3 +74,32 @@ footer { max-width: 720px; margin: 0 auto; padding: 0 16px 24px; }
 .tone-tunggu { color: #e65100; }
 .tone-beli { color: #2e7d32; }
 .tone-wajar { color: #6a1b9a; }
+
+.app-header { position: relative; }
+#lang-btn {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,.2); color: #fff;
+  border: 1px solid rgba(255,255,255,.6); border-radius: 8px;
+  padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer;
+}
+#add-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+#add-form input {
+  flex: 1 1 140px; padding: 10px; font: inherit;
+  border: 1px solid #aaa; border-radius: 8px;
+}
+#add-form button {
+  background: #6a1b9a; color: #fff; border: none; border-radius: 8px;
+  padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.history { list-style: none; padding: 0; margin: 8px 0; }
+.history-row {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid #ddd; border-radius: 8px;
+  padding: 8px 10px; margin-bottom: 6px;
+}
+.history-price { font-weight: 700; margin-left: auto; }
+.mini-btn {
+  background: #eee; border: 1px solid #ccc; border-radius: 6px;
+  padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.mini-btn.danger { color: #b71c1c; }

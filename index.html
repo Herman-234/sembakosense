@@ -9,47 +9,58 @@
 <body>
 <header class="app-header">
   <h1>🛒 SembakoSense</h1>
-  <p class="tagline">AI harga pasar harian — tahu kapan beli, kapan tunggu.</p>
+  <button id="lang-btn" type="button">EN</button>
+  <p class="tagline" data-i18n="tagline">AI harga pasar harian — tahu kapan beli, kapan tunggu.</p>
   <p class="tagline-en">On-device AI that reads daily market prices and tells you when to buy and when to wait. No server, no account, your data stays on your phone.</p>
 </header>
 
 <main>
   <section id="item-list" aria-label="Daftar barang">
-    <h2>Pilih barang</h2>
+    <h2 data-i18n="pick">Pilih barang</h2>
     <div id="items" class="item-grid"></div>
+    <h3 data-i18n="addTitle">Tambah barang sendiri</h3>
+    <form id="add-form">
+      <input id="add-name" type="text" required maxlength="40" data-i18n-ph="namePh" placeholder="Nama barang, mis. Daging ayam">
+      <input id="add-unit" type="text" required maxlength="20" data-i18n-ph="unitPh" placeholder="Satuan, mis. per kg">
+      <input id="add-price" type="number" min="1" required inputmode="numeric" data-i18n-ph="pricePh" placeholder="Harga pertama (Rp)">
+      <button type="submit" data-i18n="addBtn">Tambah barang</button>
+    </form>
   </section>
 
   <section id="detail" aria-label="Detail harga" hidden>
-    <button id="back-btn" type="button">← Kembali</button>
+    <button id="back-btn" type="button" data-i18n="back">← Kembali</button>
     <h2 id="detail-name"></h2>
     <p id="detail-unit" class="muted"></p>
 
     <div class="verdict-card" id="verdict-card">
-      <div class="verdict-label">Keputusan hari ini</div>
+      <div class="verdict-label" data-i18n="verdictLabel">Keputusan hari ini</div>
       <div class="verdict-value" id="verdict-value">—</div>
       <p id="verdict-reason" class="verdict-reason"></p>
     </div>
 
     <div class="stats">
-      <div class="stat"><span class="stat-label">Harga terakhir</span><span class="stat-value" id="stat-last">—</span></div>
-      <div class="stat"><span class="stat-label">Rata-rata 7 hari</span><span class="stat-value" id="stat-ma7">—</span></div>
-      <div class="stat"><span class="stat-label">Perkiraan 3 hari lagi</span><span class="stat-value" id="stat-forecast">—</span></div>
-      <div class="stat"><span class="stat-label">Status</span><span class="stat-value" id="stat-flag">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="statLast">Harga terakhir</span><span class="stat-value" id="stat-last">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="statMa7">Rata-rata 7 hari</span><span class="stat-value" id="stat-ma7">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="statFc">Perkiraan 3 hari lagi</span><span class="stat-value" id="stat-forecast">—</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="statFlag">Status</span><span class="stat-value" id="stat-flag">—</span></div>
     </div>
 
     <canvas id="chart" width="640" height="240" aria-label="Grafik harga"></canvas>
 
-    <h3>Catat harga hari ini</h3>
+    <h3 data-i18n="recordTitle">Catat harga hari ini</h3>
     <form id="price-form">
-      <label>Harga (Rp) <input id="price-input" type="number" min="1" inputmode="numeric" required></label>
-      <button type="submit">Simpan harga</button>
+      <label><span data-i18n="priceLabel">Harga (Rp)</span> <input id="price-input" type="number" min="1" inputmode="numeric" required></label>
+      <button type="submit" data-i18n="saveBtn">Simpan harga</button>
     </form>
-    <p class="muted small">Data tersimpan di HP kamu saja (localStorage). Tidak ada server, tidak ada akun.</p>
+    <p class="muted small" data-i18n="storageNote">Data tersimpan di HP kamu saja (localStorage). Tidak ada server, tidak ada akun.</p>
+
+    <h3 data-i18n="historyTitle">Riwayat harga (60 hari)</h3>
+    <ul id="history-list" class="history"></ul>
   </section>
 </main>
 
 <footer>
-  <p class="muted small">SembakoSense — SLAY HACKS 2026. Mesin perkiraan: rata-rata bergerak + mean-reversion + deteksi anomali, 100% di perangkat.</p>
+  <p class="muted small" data-i18n="footer">SembakoSense — SLAY HACKS 2026. Mesin perkiraan: rata-rata bergerak + mean-reversion + deteksi anomali, 100% di perangkat.</p>
 </footer>
 
 <script src="app.js"></script>
